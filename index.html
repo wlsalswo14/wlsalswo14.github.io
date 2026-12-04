@@ -3,65 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Minjae Jin | AI Systems & AI Accelerators</title>
+    <title>Minjae Jin | AI Systems &amp; AI Accelerators</title>
     <meta name="description" content="Portfolio of Minjae Jin. Active developer at verdigris lab and Intelligent Semiconductor Engineering student at SeoulTech. Studying AI accelerators and RAG systems.">
-    <!-- Google Fonts -->
+
+    <!-- Fonts: Pretendard (KO) + Inter (EN) + JetBrains Mono (Meta) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Stylesheet -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Glowing background decorative objects (orbs) -->
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="grid-overlay"></div>
+    <!-- Autonomous Silicon Interconnect Circuit Canvas + Cold Wafer Ambient Layers -->
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="aurora-layer" aria-hidden="true">
+        <div class="aurora-blob aurora-1"></div>
+        <div class="aurora-blob aurora-2"></div>
+        <div class="aurora-blob aurora-3"></div>
+    </div>
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+    <div class="ambient-grid" aria-hidden="true"></div>
 
     <!-- Header Navigation -->
-    <header class="main-header" id="header">
-        <div class="nav-container">
-            <a href="#hero" class="logo" id="nav-logo" aria-label="Minjae Jin Portfolio">
-                <div class="logo-icon-wrapper">
-                    <svg class="logo-chip-svg" width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="chipGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00F2FE"/>
-                                <stop offset="100%" stop-color="#C084FC"/>
-                            </linearGradient>
-                            <linearGradient id="coreGrad" x1="12" y1="12" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#00F2FE"/>
-                                <stop offset="100%" stop-color="#3B82F6"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Chip Frame -->
-                        <rect x="5.5" y="5.5" width="25" height="25" rx="6" fill="#0A0A12" stroke="url(#chipGrad)" stroke-width="1.5" />
-                        
-                        <!-- Silicon Pins -->
-                        <line x1="12" y1="2" x2="12" y2="5.5" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        <line x1="18" y1="2" x2="18" y2="5.5" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.95" />
-                        <line x1="24" y1="2" x2="24" y2="5.5" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        
-                        <line x1="12" y1="30.5" x2="12" y2="34" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        <line x1="18" y1="30.5" x2="18" y2="34" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.95" />
-                        <line x1="24" y1="30.5" x2="24" y2="34" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        
-                        <line x1="2" y1="12" x2="5.5" y2="12" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        <line x1="2" y1="18" x2="5.5" y2="18" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.95" />
-                        <line x1="2" y1="24" x2="5.5" y2="24" stroke="#00F2FE" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        
-                        <line x1="30.5" y1="12" x2="34" y2="12" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                        <line x1="30.5" y1="18" x2="34" y2="18" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.95" />
-                        <line x1="30.5" y1="24" x2="34" y2="24" stroke="#C084FC" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-
-                        <!-- Neural Core -->
-                        <rect x="12.5" y="12.5" width="11" height="11" rx="2.5" fill="url(#coreGrad)" opacity="0.9" />
-                        <circle cx="18" cy="18" r="2.2" fill="#FFFFFF" class="core-pulse-node" />
-                    </svg>
-                </div>
-                <span class="logo-title">MINJAE <span class="highlight">JIN</span></span>
+    <header class="site-header" id="header">
+        <div class="header-inner">
+            <a href="#hero" class="brand" id="nav-logo" aria-label="Minjae Jin Portfolio">
+                <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor"/>
+                    <path d="M9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                </svg>
+                <span class="brand-name">MINJAE <span class="brand-accent">JIN</span></span>
             </a>
-            <nav class="nav-menu" id="nav-menu">
+
+            <nav class="nav-links" id="nav-menu" aria-label="Primary">
                 <a href="#about" class="nav-link" id="link-about">
                     <span class="lang-en">About</span>
                     <span class="lang-ko">소개</span>
@@ -78,133 +55,137 @@
                     <span class="lang-en">Achievements</span>
                     <span class="lang-ko">주요 성과</span>
                 </a>
-                <a href="#contact" class="nav-link nav-btn" id="link-contact">
+                <a href="#contact" class="nav-link" id="link-contact">
                     <span class="lang-en">Contact</span>
                     <span class="lang-ko">연락처</span>
                 </a>
             </nav>
-            <div class="lang-selector">
-                <button class="lang-btn active" data-lang="en">EN</button>
-                <span class="lang-divider">/</span>
-                <button class="lang-btn" data-lang="ko">KO</button>
+
+            <div class="lang-toggle" role="group" aria-label="Language selector">
+                <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                <button type="button" class="lang-btn" data-lang="ko">KO</button>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Area -->
     <main>
         <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-content">
-                <div class="badge fade-in" id="hero-badge">
-                    <span class="badge-desktop">SeoulTech | Intelligent Semiconductor Engineering</span>
-                    <span class="badge-mobile">SeoulTech | Semiconductor Eng.</span>
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-eyebrow fade-in" id="hero-badge">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="eyebrow-desktop">SeoulTech | Intelligent Semiconductor Engineering</span>
+                    <span class="eyebrow-mobile">SeoulTech | Semiconductor Eng.</span>
                 </div>
+
                 <h1 class="hero-title fade-in" id="hero-main-title">
-                    <span class="lang-en" style="white-space: nowrap;">Hello, I'm <span class="highlight">Minjae Jin.</span></span>
-                    <span class="lang-ko" style="white-space: nowrap;">안녕하세요, <span class="highlight">진민재</span>입니다.</span>
+                    <span class="lang-en">Hello, I'm <span class="signal-text">Minjae Jin.</span></span>
+                    <span class="lang-ko">안녕하세요, <span class="signal-text">진민재</span>입니다.</span>
                 </h1>
+
                 <h2 class="hero-subtitle fade-in" id="hero-sub-title">
                     <span class="lang-en">Building the future with</span>
                     <span class="lang-ko">다음 기술로 미래를 개척합니다.</span>
                     <br>
                     <span class="typing-text" id="typing-target">Grounded RAG</span>
                 </h2>
-                <p class="hero-description fade-in" id="hero-desc">
+
+                <p class="hero-lead fade-in" id="hero-desc">
                     <span class="lang-en">I design reliable, knowledge-grounded AI (RAG) systems and robust full-stack architectures, connecting complex data domains with high-performance client experiences.</span>
                     <span class="lang-ko">저는 신뢰할 수 있는 지식 기반 인공지능(RAG) 시스템과 견고한 풀스택 아키텍처를 설계합니다. 복잡한 데이터 도메인과 고성능 클라이언트 경험을 연동합니다.</span>
                 </p>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about-section scroll-reveal">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-num">01.</span>
+        <!-- 01. About Section -->
+        <section id="about" class="section scroll-reveal">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-index">01.</span>
                     <h2 class="section-title">
                         <span class="lang-en">About Me</span>
                         <span class="lang-ko">소개</span>
                     </h2>
-                    <div class="section-line"></div>
                 </div>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p class="paragraph lang-en">
-                            Hello! I am <strong>Minjae Jin</strong>, a founding member and active developer at the startup <strong>verdigris lab</strong>, where I build production-grade interactive AI platforms.
-                        </p>
-                        <p class="paragraph lang-ko">
-                            안녕하세요! 저는 스타트업 <strong>verdigris lab</strong>의 창업 멤버이자 개발자로 참여하여 실전 프로덕트와 대화형 AI 시스템을 구축하고 있는 <strong>진민재</strong>입니다.
-                        </p>
-                        
-                        <p class="paragraph lang-en">
-                            Simultaneously, I am pursuing my degree in Intelligent Semiconductor Engineering at Seoul National University of Science and Technology (SeoulTech), where I study AI Accelerator hardware design and optimization at the <strong>Intelligent Sensor Lab</strong> to efficiently accelerate deep learning computations.
-                        </p>
-                        <p class="paragraph lang-ko">
-                            동시에 서울과학기술대학교 지능형반도체공학과에 재학하며 학과 내 <strong>지능형 센서 연구실 (Intelligent Sensor Lab)</strong>에서 딥러닝 연산을 가속화하기 위한 <strong>AI 가속기(AI Hardware Accelerator)</strong> 설계 및 최적화 기법을 공부하고 있습니다.
-                        </p>
 
-                        <p class="paragraph lang-en">
-                            I am expanding my research boundaries toward the intersection of clever software systems design and hardware-level compute efficiency optimization.
-                        </p>
-                        <p class="paragraph lang-ko">
-                            소프트웨어의 영리한 시스템 아키텍처 구현과 하드웨어 단에서의 자원 효율 극대화가 융합되는 지점을 목표로 삼고 연구와 배움의 범위를 넓혀가고 있습니다.
-                        </p>
+                <div class="about-layout">
+                    <div class="about-left">
+                        <div class="about-copy">
+                            <p class="lang-en">
+                                Hello! I am Minjae Jin, a founding member and active developer at the startup verdigris lab, where I build production-grade interactive AI platforms.
+                            </p>
+                            <p class="lang-ko">
+                                안녕하세요! 저는 스타트업 verdigris lab의 창업 멤버이자 개발자로 참여하여 실전 프로덕트와 대화형 AI 시스템을 구축하고 있는 진민재입니다.
+                            </p>
 
-                        <div class="academic-details">
-                            <div class="detail-item" id="edu-role">
-                                <span class="detail-label">Startup</span>
-                                <span class="detail-val">
-                                    <span class="lang-en">Founding Member & Developer @ verdigris lab (2026. 02 — Present)</span>
-                                    <span class="lang-ko">창업 멤버 & 개발자 @ verdigris lab (2026. 02 — 현재)</span>
+                            <p class="lang-en">
+                                Simultaneously, I am pursuing my degree in Intelligent Semiconductor Engineering at Seoul National University of Science and Technology (SeoulTech), where I study AI Accelerator hardware design and optimization at the Intelligent Sensor Lab to efficiently accelerate deep learning computations.
+                            </p>
+                            <p class="lang-ko">
+                                동시에 서울과학기술대학교 지능형반도체공학과에 재학하며 학과 내 지능형 센서 연구실 (Intelligent Sensor Lab)에서 딥러닝 연산을 가속화하기 위한 AI 가속기(AI Hardware Accelerator) 설계 및 최적화 기법을 공부하고 있습니다.
+                            </p>
+
+                            <p class="lang-en">
+                                I am expanding my research boundaries toward the intersection of clever software systems design and hardware-level compute efficiency optimization.
+                            </p>
+                            <p class="lang-ko">
+                                소프트웨어의 영리한 시스템 아키텍처 구현과 하드웨어 단에서의 자원 효율 극대화가 융합되는 지점을 목표로 삼고 연구와 배움의 범위를 넓혀가고 있습니다.
+                            </p>
+                        </div>
+
+                        <div class="spec-sheet">
+                            <div class="spec-row" id="edu-role">
+                                <span class="spec-key">Startup</span>
+                                <span class="spec-val">
+                                    <span class="lang-en">Founding Member &amp; Developer @ verdigris lab (2026. 02 — Present)</span>
+                                    <span class="lang-ko">창업 멤버 &amp; 개발자 @ verdigris lab (2026. 02 — 현재)</span>
                                 </span>
                             </div>
-                            <div class="detail-item" id="edu-school">
-                                <span class="detail-label">University</span>
-                                <span class="detail-val">
+                            <div class="spec-row" id="edu-school">
+                                <span class="spec-key">University</span>
+                                <span class="spec-val">
                                     <span class="lang-en">Seoul National University of Science and Technology (SeoulTech)</span>
                                     <span class="lang-ko">서울과학기술대학교 (SeoulTech)</span>
                                 </span>
                             </div>
-                            <div class="detail-item" id="edu-dept">
-                                <span class="detail-label">Department</span>
-                                <span class="detail-val">
+                            <div class="spec-row" id="edu-dept">
+                                <span class="spec-key">Department</span>
+                                <span class="spec-val">
                                     <span class="lang-en">Intelligent Semiconductor Engineering</span>
                                     <span class="lang-ko">지능형반도체공학과 (Intelligent Semiconductor Engineering)</span>
                                 </span>
                             </div>
-                            <div class="detail-item" id="edu-period">
-                                <span class="detail-label">Period</span>
-                                <span class="detail-val">
+                            <div class="spec-row" id="edu-period">
+                                <span class="spec-key">Period</span>
+                                <span class="spec-val">
                                     <span class="lang-en">2023. 03 — 2029. 02 (Expected Graduation)</span>
                                     <span class="lang-ko">2023. 03 — 2029. 02 (졸업 예정)</span>
                                 </span>
                             </div>
                         </div>
                     </div>
-                    <div class="about-meta">
-                        <!-- verdigris labs Highlight Card -->
-                        <div class="lab-card" id="verdigris-highlight">
+
+                    <div class="about-cards">
+                        <article class="lab-card glow-card" id="verdigris-highlight">
                             <div class="lab-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                             </div>
-                            <h3>verdigris lab</h3>
+                            <h3 class="lab-title">verdigris lab</h3>
                             <p class="lab-desc">
-                                <span class="lang-en">Founding Member & Developer</span>
-                                <span class="lang-ko">창업 멤버 & 개발자</span>
+                                <span class="lang-en">Founding Member &amp; Developer</span>
+                                <span class="lang-ko">창업 멤버 &amp; 개발자</span>
                             </p>
                             <div class="lab-tag">
-                                <span class="lang-en">System & UI Development</span>
+                                <span class="lang-en">System &amp; UI Development</span>
                                 <span class="lang-ko">시스템 및 UI 개발</span>
                             </div>
-                        </div>
+                        </article>
 
-                        <!-- 지능형 센서 연구실 Highlight Card -->
-                        <div class="lab-card" id="lab-highlight">
+                        <article class="lab-card glow-card" id="lab-highlight">
                             <div class="lab-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
                             </div>
-                            <h3>
+                            <h3 class="lab-title">
                                 <span class="lang-en">Intelligent Sensor Lab</span>
                                 <span class="lang-ko">지능형 센서 연구실</span>
                             </h3>
@@ -216,310 +197,302 @@
                                 <span class="lang-en">AI Accelerator Study</span>
                                 <span class="lang-ko">AI 가속기 공부</span>
                             </div>
-                        </div>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Core Interests Section -->
-        <section id="interests" class="interests-section scroll-reveal">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-num">02.</span>
+        <!-- 02. Core Interests Section -->
+        <section id="interests" class="section scroll-reveal">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-index">02.</span>
                     <h2 class="section-title">
-                        <span class="lang-en">System Design & Core Interests</span>
+                        <span class="lang-en">System Design &amp; Core Interests</span>
                         <span class="lang-ko">시스템 디자인 및 관심 기술</span>
                     </h2>
-                    <div class="section-line"></div>
                 </div>
-                <div class="interests-grid">
-                    <!-- Interest 1: Agentic Workflows -->
-                    <div class="interest-card" id="interest-agents">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#cyan-purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                                <path d="M7 17c0-2 4-3.5 5-3.5s5 1.5 5 3.5"></path>
+
+                <div class="bento-grid">
+                    <article class="bento-card glow-card" id="interest-agents">
+                        <div class="bento-top">
+                            <span class="bento-num">01</span>
+                            <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                             </svg>
                         </div>
-                        <h3 class="card-title">Agentic Workflows</h3>
-                        <p class="card-text lang-en">
+                        <h3 class="bento-title">Agentic Workflows</h3>
+                        <p class="bento-desc lang-en">
                             I architect self-sustaining loop systems where AI agents iteratively process tasks, evaluate outcomes, and optimize performance without human intervention.
                         </p>
-                        <p class="card-text lang-ko">
+                        <p class="bento-desc lang-ko">
                             AI 에이전트가 스스로 작업을 반복 처리하고 결과를 평가하여 사람의 개입 없이 성능을 최적화하는 자율형 루프 시스템을 구축합니다.
                         </p>
-                    </div>
+                    </article>
 
-                    <!-- Interest 2: Knowledge-Grounded AI (RAG) -->
-                    <div class="interest-card" id="interest-accelerator">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#cyan-purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="4"></rect>
-                                <rect x="8" y="8" width="8" height="8" rx="1"></rect>
-                                <path d="M9 2v6M15 2v6M9 16v6M15 16v6M2 9h6M2 15h6M16 9h6M16 15h6"></path>
-                                <defs>
-                                    <linearGradient id="cyan-purple-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#00F2FE" />
-                                        <stop offset="100%" stop-color="#7F00FF" />
-                                    </linearGradient>
-                                </defs>
+                    <article class="bento-card glow-card" id="interest-rag">
+                        <div class="bento-top">
+                            <span class="bento-num">02</span>
+                            <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+                                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
                             </svg>
                         </div>
-                        <h3 class="card-title">Knowledge-Grounded AI (RAG)</h3>
-                        <p class="card-text lang-en">
+                        <h3 class="bento-title">Knowledge-Grounded AI (RAG)</h3>
+                        <p class="bento-desc lang-en">
                             I design stable RAG architectures that ensure AI models formulate answers grounded in verified database information, complete with precise source citations.
                         </p>
-                        <p class="card-text lang-ko">
+                        <p class="bento-desc lang-ko">
                             인공지능 모델이 데이터베이스의 확실한 검증 정보에 입각하여 정확한 출처(Citation)와 함께 답변을 구성하도록 안정성 높은 RAG 시스템을 설계합니다.
                         </p>
-                    </div>
+                    </article>
 
-                    <!-- Interest 3: AI Accelerators -->
-                    <div class="interest-card" id="interest-loop">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="url(#cyan-purple-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                    <article class="bento-card glow-card" id="interest-accelerator">
+                        <div class="bento-top">
+                            <span class="bento-num">03</span>
+                            <svg class="bento-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                <rect x="9" y="9" width="6" height="6"/>
+                                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
                             </svg>
                         </div>
-                        <h3 class="card-title">AI Accelerators</h3>
-                        <p class="card-text lang-en">
+                        <h3 class="bento-title">AI Accelerators</h3>
+                        <p class="bento-desc lang-en">
                             I analyze AI Accelerator microarchitectures designed to accelerate deep learning operations, studying methods to mitigate physical memory and compute bottlenecks on edge devices.
                         </p>
-                        <p class="card-text lang-ko">
+                        <p class="bento-desc lang-ko">
                             딥러닝 연산을 효율적으로 가속화하기 위한 AI 가속기 하드웨어 구조를 분석하고, 제한된 자원 환경에서의 온디바이스 연산 병목 개선을 공부하고 있습니다.
                         </p>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="experience-section scroll-reveal">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-num">03.</span>
+        <!-- 03. Experience Section -->
+        <section id="experience" class="section scroll-reveal">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-index">03.</span>
                     <h2 class="section-title">
                         <span class="lang-en">Experience</span>
                         <span class="lang-ko">경력 및 활동</span>
                     </h2>
-                    <div class="section-line"></div>
                 </div>
-                <div class="experience-grid">
-                    <!-- verdigris lab Experience Card -->
-                    <div class="experience-card" id="exp-verdigris">
-                        <div class="exp-header">
-                            <div class="exp-title-box">
+
+                <article class="exp-card glow-card" id="exp-verdigris">
+                    <div class="exp-head">
+                        <div>
+                            <div class="exp-org-row">
                                 <h3 class="exp-company">verdigris lab</h3>
                                 <span class="exp-role">
-                                    <span class="lang-en">Founding Member & Developer</span>
-                                    <span class="lang-ko">창업 멤버 & 개발자</span>
+                                    <span class="lang-en">Founding Member &amp; Developer</span>
+                                    <span class="lang-ko">창업 멤버 &amp; 개발자</span>
                                 </span>
                             </div>
-                            <span class="exp-date">
-                                <span class="lang-en">2026. 02 — Present</span>
-                                <span class="lang-ko">2026. 02 — 현재</span>
-                            </span>
+                            <p class="exp-project">Domain-Specific RAG &amp; Multi-Model Chat Platform</p>
                         </div>
-                        <h4 class="exp-project">Domain-Specific RAG & Multi-Model Chat Platform</h4>
-                        <p class="exp-desc lang-en">
-                            Joined as a founding member of the startup, leading the full-stack system architecture and integration of our domain-specific RAG platform. Handled everything from source citation pipelines and local/cloud runtime orchestration to state-preserving client session storages.
-                        </p>
-                        <p class="exp-desc lang-ko">
-                            스타트업 창업 멤버로 합류하여 특정 도메인 데이터의 검색 신뢰성을 극대화하는 RAG 플랫폼과 대화형 시스템 개발을 주도하고 있습니다. 답변의 신뢰도를 입증하는 출처 인용(Citation) 파이프라인 설계, 클라우드 및 온디바이스 로컬 모델의 유기적 런타임 조율, 그리고 상태 보존형 클라이언트 세션 스토리지 구현에 이르기까지 풀스택 통합 설계를 담당하고 있습니다.
-                        </p>
-                        <div class="exp-tech-tags">
-                            <span class="tech-tag">Frontend & UI Dev</span>
-                            <span class="tech-tag">Core Engine Logic</span>
-                            <span class="tech-tag">Full-Stack Integration</span>
-                        </div>
+                        <span class="exp-period">
+                            <span class="lang-en">2026. 02 — Present</span>
+                            <span class="lang-ko">2026. 02 — 현재</span>
+                        </span>
                     </div>
-                </div>
+
+                    <p class="exp-desc lang-en">
+                        Joined as a founding member of the startup, leading the full-stack system architecture and integration of our domain-specific RAG platform. Handled everything from source citation pipelines and local/cloud runtime orchestration to state-preserving client session storages.
+                    </p>
+                    <p class="exp-desc lang-ko">
+                        스타트업 창업 멤버로 합류하여 특정 도메인 데이터의 검색 신뢰성을 극대화하는 RAG 플랫폼과 대화형 시스템 개발을 주도하고 있습니다. 답변의 신뢰도를 입증하는 출처 인용(Citation) 파이프라인 설계, 클라우드 및 온디바이스 로컬 모델의 유기적 런타임 조율, 그리고 상태 보존형 클라이언트 세션 스토리지 구현에 이르기까지 풀스택 통합 설계를 담당하고 있습니다.
+                    </p>
+
+                    <div class="tag-row">
+                        <span class="tag">Frontend &amp; UI Dev</span>
+                        <span class="tag">Core Engine Logic</span>
+                        <span class="tag">Full-Stack Integration</span>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <!-- Achievements Section -->
-        <section id="milestones" class="milestones-section scroll-reveal">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-num">04.</span>
+        <!-- 04. Achievements Section -->
+        <section id="milestones" class="section scroll-reveal">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-index">04.</span>
                     <h2 class="section-title">
                         <span class="lang-en">Achievements</span>
                         <span class="lang-ko">주요 성과</span>
                     </h2>
-                    <div class="section-line"></div>
                 </div>
-                <div class="timeline">
+
+                <div class="achievements-list">
                     <!-- 4th K-CURE Data Competition -->
-                    <div class="timeline-item" id="milestone-kcure">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2026. 12</div>
-                            <h3 class="timeline-title">
+                    <article class="ach-card glow-card" id="milestone-kcure">
+                        <div class="ach-meta">
+                            <span class="ach-date">2026. 12</span>
+                            <span class="ach-badge">
+                                <span class="lang-en">Encouragement Award</span>
+                                <span class="lang-ko">장려상</span>
+                            </span>
+                        </div>
+                        <div class="ach-body">
+                            <h3 class="ach-title">
                                 <span class="lang-en">4th K-CURE Data Competition — Encouragement Award</span>
                                 <span class="lang-ko">제4차 K-CURE 데이터 경진대회 — 장려상 (한국보건의료정보원장상)</span>
                             </h3>
-                            <p class="timeline-desc lang-en">
-                                At the <strong>4th K-CURE Data Competition</strong>—a national healthcare data competition co-hosted by MOHW, the National Cancer Center, and KHIS—built an AI model predicting post-surgery risk in breast cancer patients from linked clinical and public data, winning the <strong>Encouragement Award</strong> (KHIS President's Award).
+                            <p class="ach-desc lang-en">
+                                At the 4th K-CURE Data Competition—a national healthcare data competition co-hosted by MOHW, the National Cancer Center, and KHIS—built an AI model predicting post-surgery risk in breast cancer patients from linked clinical and public data, winning the Encouragement Award (KHIS President's Award).
                             </p>
-                            <p class="timeline-desc lang-ko">
-                                보건복지부·국립암센터·한국보건의료정보원이 공동 주관하는 국가 암 데이터 활용 경진대회에서, 임상·공공 결합 데이터를 기반으로 유방암 수술 후 위험을 예측하는 AI 모델을 구축해 <strong>장려상(한국보건의료정보원장상)</strong>을 수상했습니다.
+                            <p class="ach-desc lang-ko">
+                                보건복지부·국립암센터·한국보건의료정보원이 공동 주관하는 국가 암 데이터 활용 경진대회에서, 임상·공공 결합 데이터를 기반으로 유방암 수술 후 위험을 예측하는 AI 모델을 구축해 장려상(한국보건의료정보원장상)을 수상했습니다.
                             </p>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Agent Forge AI Hackathon Seoul (OuroPlan) -->
-                    <div class="timeline-item" id="milestone-agent-forge">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2026. 08</div>
-                            <h3 class="timeline-title">
-                                <a href="https://x.com/theaibuilders/status/2091084859330691214" target="_blank" rel="noopener noreferrer" class="timeline-link">
+                    <!-- Agent Forge AI Hackathon Seoul -->
+                    <article class="ach-card glow-card" id="milestone-agent-forge">
+                        <div class="ach-meta">
+                            <span class="ach-date">2026. 08</span>
+                            <span class="ach-badge">
+                                <span class="lang-en">3rd Place</span>
+                                <span class="lang-ko">3위</span>
+                            </span>
+                        </div>
+                        <div class="ach-body">
+                            <h3 class="ach-title">
+                                <a href="https://x.com/theaibuilders/status/2091084859330691214" target="_blank" rel="noopener noreferrer" class="ach-link">
                                     <span class="lang-en">Agent Forge AI Hackathon Seoul — 3rd Place (OuroPlan)</span>
                                     <span class="lang-ko">Agent Forge AI 해커톤 서울 — 3위 (OuroPlan)</span>
-                                    <svg class="inline-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    <svg class="ext-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                                 </a>
                             </h3>
-                            <p class="timeline-desc lang-en">
-                                At the <strong>Agent Forge AI Hackathon Seoul</strong> hosted by AI Builders (30+ competing teams), engineered <strong>OuroPlan</strong>—an autonomous proof-carrying AI planner integrating Nosana, Daytona, Bright Data, and Qwen Cloud to stress-test deadline feasibility before commitment—winning <strong>3rd Place</strong>.
+                            <p class="ach-desc lang-en">
+                                At the Agent Forge AI Hackathon Seoul hosted by AI Builders (30+ competing teams), engineered OuroPlan—an autonomous proof-carrying AI planner integrating Nosana, Daytona, Bright Data, and Qwen Cloud to stress-test deadline feasibility before commitment—winning 3rd Place.
                             </p>
-                            <p class="timeline-desc lang-ko">
-                                AI Builders가 주최하고 30여 개 실전 AI 팀이 경쟁한 <strong>Agent Forge AI 해커톤 서울</strong>에서, Nosana·Daytona·Bright Data·Qwen Cloud를 통합해 커밋 전 마감 기한의 실현 가능성을 검증하는 자율형 플래너 에이전트 <strong>OuroPlan</strong>을 구현해 <strong>3위</strong>를 수상했습니다.
+                            <p class="ach-desc lang-ko">
+                                AI Builders가 주최하고 30여 개 실전 AI 팀이 경쟁한 Agent Forge AI 해커톤 서울에서, Nosana·Daytona·Bright Data·Qwen Cloud를 통합해 커밋 전 마감 기한의 실현 가능성을 검증하는 자율형 플래너 에이전트 OuroPlan을 구현해 3위를 수상했습니다.
                             </p>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- SeoulTech Speech Recognition & LLM Competition -->
-                    <div class="timeline-item" id="milestone-seoultech-speech-llm">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2026. 07</div>
-                            <h3 class="timeline-title">
+                    <!-- AICOSS Speech-LLM Competition -->
+                    <article class="ach-card glow-card" id="milestone-seoultech-speech-llm">
+                        <div class="ach-meta">
+                            <span class="ach-date">2026. 07</span>
+                            <span class="ach-badge">
+                                <span class="lang-en">Excellence Award</span>
+                                <span class="lang-ko">우수상</span>
+                            </span>
+                        </div>
+                        <div class="ach-body">
+                            <h3 class="ach-title">
                                 <span class="lang-en">AICOSS Speech-LLM Competition — Excellence Award</span>
                                 <span class="lang-ko">AICOSS 음성인식·LLM 경진대회 — 우수상</span>
                             </h3>
-                            <p class="timeline-desc lang-en">
-                                At the <strong>AICOSS Speech-LLM Competition</strong>—a real-world problem-solving competition hosted by the AI Convergence University Consortium (AICOSS)—built an end-to-end AI ARS (Whisper STT, LLM fine-tuning, TTS, and backend server) automating regional mobility reservation calls for the transportation-vulnerable, winning the <strong>Excellence Award</strong>.
+                            <p class="ach-desc lang-en">
+                                At the AICOSS Speech-LLM Competition—a real-world problem-solving competition hosted by the AI Convergence University Consortium (AICOSS)—built an end-to-end AI ARS (Whisper STT, LLM fine-tuning, TTS, and backend server) automating regional mobility reservation calls for the transportation-vulnerable, winning the Excellence Award.
                             </p>
-                            <p class="timeline-desc lang-ko">
-                                인공지능혁신융합대학사업단(AICOSS)이 실제 현장 문제 해결을 주제로 주최한 음성인식·LLM 경진대회에서, Whisper STT·LLM 파인튜닝·TTS 연동·서버까지 전 과정을 주도 구현해 교통약자 광역이동지원 예약 전화를 자동 처리하는 AI ARS를 완성하고 <strong>우수상</strong>을 수상했습니다.
+                            <p class="ach-desc lang-ko">
+                                인공지능혁신융합대학사업단(AICOSS)이 실제 현장 문제 해결을 주제로 주최한 음성인식·LLM 경진대회에서, Whisper STT·LLM 파인튜닝·TTS 연동·서버까지 전 과정을 주도 구현해 교통약자 광역이동지원 예약 전화를 자동 처리하는 AI ARS를 완성하고 우수상을 수상했습니다.
                             </p>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- National U300+ Student Startup Team -->
-                    <div class="timeline-item" id="milestone-u300">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2026. 06</div>
-                            <h3 class="timeline-title">
-                                <a href="https://u300.kr/ipo/detail/2/730" target="_blank" rel="noopener noreferrer" class="timeline-link">
+                    <!-- National U300+ -->
+                    <article class="ach-card glow-card" id="milestone-u300">
+                        <div class="ach-meta">
+                            <span class="ach-date">2026. 06</span>
+                            <span class="ach-badge">
+                                <span class="lang-en">Selected</span>
+                                <span class="lang-ko">최종 선정</span>
+                            </span>
+                        </div>
+                        <div class="ach-body">
+                            <h3 class="ach-title">
+                                <a href="https://u300.kr/ipo/detail/2/730" target="_blank" rel="noopener noreferrer" class="ach-link">
                                     <span class="lang-en">National U300+ Student Startup Team — Selected</span>
                                     <span class="lang-ko">범부처 학생창업유망팀 300+ 최종 선정</span>
-                                    <svg class="inline-link-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                    <svg class="ext-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                                 </a>
                             </h3>
-                            <p class="timeline-desc lang-en">
-                                In <strong>U300+</strong>, Korea's flagship government-backed national student startup selection program, architected and built the core prototype of a domain-specific RAG engine and conversational AI platform, earning <strong>final selection</strong> for technical maturity and product viability.
+                            <p class="ach-desc lang-en">
+                                In U300+, Korea's flagship government-backed national student startup selection program, architected and built the core prototype of a domain-specific RAG engine and conversational AI platform, earning final selection for technical maturity and product viability.
                             </p>
-                            <p class="timeline-desc lang-ko">
-                                전국 유망 대학생 창업팀을 선발·육성하는 범부처 창업 경진 프로그램 <strong>학생창업유망팀 300+(U300+)</strong>에서, 도메인 특화 RAG 엔진과 대화형 AI 플랫폼의 핵심 프로토타입을 직접 설계·구현해 기술력을 인정받으며 <strong>최종 선정</strong>되었습니다.
+                            <p class="ach-desc lang-ko">
+                                전국 유망 대학생 창업팀을 선발·육성하는 범부처 창업 경진 프로그램 학생창업유망팀 300+(U300+)에서, 도메인 특화 RAG 엔진과 대화형 AI 플랫폼의 핵심 프로토타입을 직접 설계·구현해 기술력을 인정받으며 최종 선정되었습니다.
                             </p>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact-section scroll-reveal">
-            <div class="section-container">
-                <div class="section-header">
-                    <span class="section-num">05.</span>
+        <!-- 05. Contact Section -->
+        <section id="contact" class="section scroll-reveal">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-index">05.</span>
                     <h2 class="section-title">
                         <span class="lang-en">Contact</span>
                         <span class="lang-ko">연락처</span>
                     </h2>
-                    <div class="section-line"></div>
                 </div>
-                <div class="contact-card">
-                    <h3 class="contact-heading">
+
+                <div class="contact-intro">
+                    <h3 class="contact-headline">
                         <span class="lang-en">Contact Me</span>
                         <span class="lang-ko">문의 및 연락</span>
                     </h3>
-                    <p class="contact-text lang-en">
-                        Feel free to reach out if you'd like to chat!
+                    <p class="contact-sub">
+                        <span class="lang-en">Feel free to reach out if you'd like to chat!</span>
+                        <span class="lang-ko">이야기 나누고 싶으시다면 언제든 연락해 주세요!</span>
                     </p>
-                    <p class="contact-text lang-ko">
-                        이야기 나누고 싶으시다면 언제든 연락해 주세요!
-                    </p>
-                    
-                    <div class="contact-channels">
-                        <!-- Email Link -->
-                        <div class="channel-card" id="contact-email-card">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-label">
-                                    <span class="lang-en">Email</span>
-                                    <span class="lang-ko">이메일</span>
-                                </span>
-                                <span class="channel-val" id="email-value">wlsalswo14@gmail.com</span>
-                            </div>
-                            <button class="copy-btn" id="btn-copy-email" aria-label="Copy email to clipboard">Copy</button>
-                        </div>
-                        
-                        <!-- X (Twitter) Link -->
-                        <a href="https://x.com/jinminjae258654" target="_blank" rel="noopener noreferrer" class="channel-card hover-link" id="contact-x-link">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-                                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-label">X / Twitter</span>
-                                <span class="channel-val">@jinminjae258654</span>
-                            </div>
-                            <div class="channel-arrow">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12,5 19,12 12,19"></polyline></svg>
-                            </div>
-                        </a>
+                </div>
 
-                        <!-- LinkedIn Link -->
-                        <a href="https://www.linkedin.com/in/minjae-jin-92b827284" target="_blank" rel="noopener noreferrer" class="channel-card hover-link" id="contact-linkedin-link">
-                            <div class="channel-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                            </div>
-                            <div class="channel-info">
-                                <span class="channel-label">LinkedIn</span>
-                                <span class="channel-val">Minjae Jin</span>
-                            </div>
-                            <div class="channel-arrow">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12,5 19,12 12,19"></polyline></svg>
-                            </div>
-                        </a>
+                <div class="contact-grid">
+                    <div class="contact-cell glow-card" id="contact-email-card">
+                        <div class="contact-cell-top">
+                            <span class="contact-label">
+                                <span class="lang-en">Email</span>
+                                <span class="lang-ko">이메일</span>
+                            </span>
+                            <button type="button" class="copy-btn" id="btn-copy-email" aria-label="Copy email to clipboard">Copy</button>
+                        </div>
+                        <span class="contact-val" id="email-value">wlsalswo14@gmail.com</span>
                     </div>
-                    <div id="toast" class="toast-notification">Email copied to clipboard!</div>
+
+                    <a href="https://x.com/jinminjae258654" target="_blank" rel="noopener noreferrer" class="contact-cell contact-link glow-card" id="contact-x-link">
+                        <div class="contact-cell-top">
+                            <span class="contact-label">X / Twitter</span>
+                            <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </div>
+                        <span class="contact-val">@jinminjae258654</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/minjae-jin-92b827284" target="_blank" rel="noopener noreferrer" class="contact-cell contact-link glow-card" id="contact-linkedin-link">
+                        <div class="contact-cell-top">
+                            <span class="contact-label">LinkedIn</span>
+                            <svg class="ext-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                        </div>
+                        <span class="contact-val">Minjae Jin</span>
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
     <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-container">
-            <p class="copyright">&copy; 2026 Jin Minjae. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">&copy; 2026 Jin Minjae. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- Script File -->
     <script src="script.js"></script>
 </body>
 </html>
