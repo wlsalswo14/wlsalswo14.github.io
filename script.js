@@ -265,17 +265,28 @@ document.addEventListener('DOMContentLoaded', () => {
             return pts[pts.length - 1];
         };
 
-        const resize = () => {
+        let lastWidth = 0;
+
+        const resize = (force = false) => {
+            const newW = window.innerWidth;
+            // On mobile, scrolling hides/shows the browser address bar and fires resize
+            // with only height changing — ignore height-only resizes so the canvas never flickers/resets!
+            if (!force && lastWidth > 0 && Math.abs(newW - lastWidth) < 2) {
+                return;
+            }
+            lastWidth = newW;
+            const rect = canvas.getBoundingClientRect();
             dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = window.innerWidth;
-            height = window.innerHeight;
+            width = Math.max(1, Math.round(rect.width || newW));
+            height = Math.max(1, Math.round(rect.height || window.innerHeight));
             canvas.width = Math.floor(width * dpr);
             canvas.height = Math.floor(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             buildCircuit();
         };
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
+        resize(true);
+        window.addEventListener('resize', () => resize(false), { passive: true });
+        window.addEventListener('orientationchange', () => setTimeout(() => resize(true), 200), { passive: true });
 
         if (isFinePointer) {
             window.addEventListener('pointermove', (e) => {
