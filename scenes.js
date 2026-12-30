@@ -454,11 +454,11 @@ void main(){
       if (k === 1) d(x - 1, H - 4 - g, 3, 2, H1(i + 9) < 0.35 ? 'sun' : 'ink');
     }
   };
-  const patina = (d, W, H, t) => {                   /* verdigris slowly creeping over metal */
+  const patina = (d, W, H, t, tall) => {                   /* verdigris slowly creeping over metal */
     const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const v = 0.5 + 0.24 * Math.sin(x * 0.13 + t * 0.35 + Math.sin(y * 0.21 + t * 0.2) * 1.6) + 0.22 * Math.sin(y * 0.27 - x * 0.07 - t * 0.28) + 0.12 * Math.sin((x + y) * 0.31 + t * 0.5);
-      const f = v * (1.12 - (y / H) * 0.95), b = (B4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+      const f = v * (1.12 - (y / H) * 0.95) * (tall ? clamp((0.6 - y / H) * 5) : 1), b = (B4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
       if (f > 0.42 + b * 0.5) d(x, y, 1, 1, f > 0.72 + b * 0.34 ? 'ink' : 'teal'); else if (f > 0.12 + b * 0.5) d(x, y, 1, 1, 'deep');
     }
   };
@@ -466,13 +466,16 @@ void main(){
     constructor(cv, fn) {
       this.cv = cv; this.fn = fn; this.c = cv.getContext('2d');
       this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      new ResizeObserver(() => this.fit()).observe(cv);
+      const ro = new ResizeObserver(() => this.fit()); ro.observe(cv);
+      if ('fill' in cv.dataset) ro.observe(this.zone = cv.closest('.panel'));
       new IntersectionObserver(([e]) => { clearInterval(this.id); if (e.isIntersecting && !this.still) this.id = setInterval(() => document.hidden || this.draw(), 70); }).observe(cv);
     }
     fit() {
       const { cv } = this, cell = Math.max(3, Math.floor(cv.clientWidth / 62)), w = Math.floor(cv.clientWidth / cell);
-      if (!w || (cell === this.cell && cv.width === w)) return;
-      this.cell = cell; cv.width = w; cv.height = +cv.dataset.rows || 38; cv.style.height = cv.height * cell + 'px'; this.draw();
+      this.tall = !!this.zone && innerWidth >= 900;
+      const rows = this.tall ? Math.ceil(this.zone.clientHeight / cell) : +cv.dataset.rows || 38;
+      if (!w || (cell === this.cell && cv.width === w && cv.height === rows)) return;
+      this.cell = cell; cv.width = w; cv.height = rows; cv.style.height = cv.height * cell + 'px'; this.draw();
     }
     palette() { this.col = null; this.draw(); }
     draw() {
@@ -480,7 +483,7 @@ void main(){
       const cs = this.col ? null : getComputedStyle(cv);
       this.col ||= Object.fromEntries(['ink', 'soft', 'line', 'sun', 'teal', 'deep'].map((n) => [n, cs.getPropertyValue('--' + n).trim()]));
       c.clearRect(0, 0, cv.width, cv.height);
-      this.fn((x, y, w, h, k) => { c.fillStyle = this.col[k]; c.fillRect(x, y, w, h); }, cv.width, cv.height, this.still ? 3.2 : performance.now() / 1000);
+      this.fn((x, y, w, h, k) => { c.fillStyle = this.col[k]; c.fillRect(x, y, w, h); }, cv.width, cv.height, this.still ? 3.2 : performance.now() / 1000, this.tall);
     }
   }
 
